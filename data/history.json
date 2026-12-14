@@ -1,0 +1,171 @@
+[
+  {
+    "id": "00000000-0000-4000-8000-000000250187",
+    "seedAuthor": "Askhat Bekeshev (250187)",
+    "input": {
+      "age": 20,
+      "restingHr": 58
+    },
+    "result": {
+      "maxHr": 200,
+      "reserveHr": 142,
+      "category": "athlete",
+      "categoryLabel": "Athletic (Excellent Resting HR)",
+      "zones": [
+        {
+          "zone": 1,
+          "key": "warm-up",
+          "name": "Warm-up",
+          "intensity": "50-60%",
+          "minBpm": 129,
+          "maxBpm": 143
+        },
+        {
+          "zone": 2,
+          "key": "fat-burn",
+          "name": "Fat Burn",
+          "intensity": "60-70%",
+          "minBpm": 143,
+          "maxBpm": 157
+        },
+        {
+          "zone": 3,
+          "key": "aerobic",
+          "name": "Aerobic",
+          "intensity": "70-80%",
+          "minBpm": 157,
+          "maxBpm": 172
+        },
+        {
+          "zone": 4,
+          "key": "anaerobic",
+          "name": "Anaerobic",
+          "intensity": "80-90%",
+          "minBpm": 172,
+          "maxBpm": 186
+        },
+        {
+          "zone": 5,
+          "key": "maximum",
+          "name": "Maximum",
+          "intensity": "90-100%",
+          "minBpm": 186,
+          "maxBpm": 200
+        }
+      ]
+    },
+    "createdAt": "2026-12-14T16:00:00.000Z"
+  },
+  {
+    "id": "50bd5e29-9971-4b99-9d91-a7d872476a67",
+    "input": {
+      "age": 19,
+      "restingHr": 75
+    },
+    "result": {
+      "maxHr": 201,
+      "reserveHr": 126,
+      "category": "normal",
+      "categoryLabel": "Normal Resting HR",
+      "zones": [
+        {
+          "zone": 1,
+          "key": "warm-up",
+          "name": "Warm-up",
+          "intensity": "50-60%",
+          "minBpm": 138,
+          "maxBpm": 151
+        },
+        {
+          "zone": 2,
+          "key": "fat-burn",
+          "name": "Fat Burn",
+          "intensity": "60-70%",
+          "minBpm": 151,
+          "maxBpm": 163
+        },
+        {
+          "zone": 3,
+          "key": "aerobic",
+          "name": "Aerobic",
+          "intensity": "70-80%",
+          "minBpm": 163,
+          "maxBpm": 176
+        },
+        {
+          "zone": 4,
+          "key": "anaerobic",
+          "name": "Anaerobic",
+          "intensity": "80-90%",
+          "minBpm": 176,
+          "maxBpm": 188
+        },
+        {
+          "zone": 5,
+          "key": "maximum",
+          "name": "Maximum",
+          "intensity": "90-100%",
+          "minBpm": 188,
+          "maxBpm": 201
+        }
+      ]
+    },
+    "createdAt": "2026-12-14T17:44:09.067Z"
+  },
+  {
+    "id": "431cb358-d620-4a88-8ec9-07bde6d83cd7",
+    "input": {
+      "age": 20,
+      "restingHr": 60
+    },
+    "result": {
+      "maxHr": 200,
+      "reserveHr": 140,
+      "category": "normal",
+      "categoryLabel": "Normal Resting HR",
+      "zones": [
+        {
+          "zone": 1,
+          "key": "warm-up",
+          "name": "Warm-up",
+          "intensity": "50-60%",
+          "minBpm": 130,
+          "maxBpm": 144
+        },
+        {
+          "zone": 2,
+          "key": "fat-burn",
+          "name": "Fat Burn",
+          "intensity": "60-70%",
+          "minBpm": 144,
+          "maxBpm": 158
+        },
+        {
+          "zone": 3,
+          "key": "aerobic",
+          "name": "Aerobic",
+          "intensity": "70-80%",
+          "minBpm": 158,
+          "maxBpm": 172
+        },
+        {
+          "zone": 4,
+          "key": "anaerobic",
+          "name": "Anaerobic",
+          "intensity": "80-90%",
+          "minBpm": 172,
+          "maxBpm": 186
+        },
+        {
+          "zone": 5,
+          "key": "maximum",
+          "name": "Maximum",
+          "intensity": "90-100%",
+          "minBpm": 186,
+          "maxBpm": 200
+        }
+      ]
+    },
+    "createdAt": "2026-12-14T17:49:52.660Z"
+  }
+]
