@@ -1,8 +1,6 @@
-# Gym and Fitness Class Booking — Assignment 1 (Server-Side Fundamentals with Node.js)
-
+# Gym and Fitness Class Booking - Assignment 1 
 - **Student:** Askhat Bekeshev (`250187`)
-- **Course:** Web Technologies 2 (Back End) — WT (B) 1208
-- **Variant:** Variant 3 — *Gym and Fitness Class Booking*
+- **Variant:** Variant 3 - *Gym and Fitness Class Booking*
 - **A1 Calculator:** Karvonen Heart-Rate Training Zones (`Warm-up`, `Fat Burn`, `Aerobic`, `Anaerobic`, `Maximum`)
 - **Repository:** https://github.com/SolomonDemeter07/wt2-3-Bekeshev_Askhat
 
