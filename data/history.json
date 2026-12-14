@@ -1,0 +1,59 @@
+[
+  {
+    "id": "00000000-0000-4000-8000-000000250187",
+    "seedAuthor": "Askhat Bekeshev (250187)",
+    "input": {
+      "age": 20,
+      "restingHr": 58
+    },
+    "result": {
+      "maxHr": 200,
+      "reserveHr": 142,
+      "category": "athlete",
+      "categoryLabel": "Athletic (Excellent Resting HR)",
+      "zones": [
+        {
+          "zone": 1,
+          "key": "warm-up",
+          "name": "Warm-up",
+          "intensity": "50-60%",
+          "minBpm": 129,
+          "maxBpm": 143
+        },
+        {
+          "zone": 2,
+          "key": "fat-burn",
+          "name": "Fat Burn",
+          "intensity": "60-70%",
+          "minBpm": 143,
+          "maxBpm": 157
+        },
+        {
+          "zone": 3,
+          "key": "aerobic",
+          "name": "Aerobic",
+          "intensity": "70-80%",
+          "minBpm": 157,
+          "maxBpm": 172
+        },
+        {
+          "zone": 4,
+          "key": "anaerobic",
+          "name": "Anaerobic",
+          "intensity": "80-90%",
+          "minBpm": 172,
+          "maxBpm": 186
+        },
+        {
+          "zone": 5,
+          "key": "maximum",
+          "name": "Maximum",
+          "intensity": "90-100%",
+          "minBpm": 186,
+          "maxBpm": 200
+        }
+      ]
+    },
+    "createdAt": "2026-12-14T16:00:00.000Z"
+  }
+]
