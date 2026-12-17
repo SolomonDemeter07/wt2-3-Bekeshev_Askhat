@@ -1,0 +1,112 @@
+[
+  {
+    "id": "f47ac10b-58cc-4372-a567-0e02b2c3d479",
+    "title": "Morning Vinyasa Yoga — Askhat Bekeshev (250187)",
+    "type": "yoga",
+    "startsAt": "2027-06-01T08:00",
+    "durationMin": 60,
+    "capacity": 20,
+    "level": "beginner",
+    "createdAt": "2026-12-17T10:00:00.000Z",
+    "updatedAt": "2026-12-17T10:00:00.000Z"
+  },
+  {
+    "id": "9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d",
+    "title": "CrossFit WOD: Engine Builder",
+    "type": "crossfit",
+    "startsAt": "2027-06-01T18:00",
+    "durationMin": 60,
+    "capacity": 16,
+    "level": "advanced",
+    "createdAt": "2026-12-17T10:05:00.000Z",
+    "updatedAt": "2026-12-17T10:05:00.000Z"
+  },
+  {
+    "id": "1b9d6bcd-bbfd-4b2d-9b5d-ab8dfbbd4bed",
+    "title": "Boxing Fundamentals & Footwork",
+    "type": "boxing",
+    "startsAt": "2027-06-02T19:00",
+    "durationMin": 75,
+    "capacity": 14,
+    "level": "beginner",
+    "createdAt": "2026-12-17T10:10:00.000Z",
+    "updatedAt": "2026-12-17T10:10:00.000Z"
+  },
+  {
+    "id": "6ec0bd7f-11c0-43da-975e-2a8ad9ebae0b",
+    "title": "Core Reformer Pilates",
+    "type": "pilates",
+    "startsAt": "2027-06-03T10:30",
+    "durationMin": 50,
+    "capacity": 12,
+    "level": "intermediate",
+    "createdAt": "2026-12-17T10:15:00.000Z",
+    "updatedAt": "2026-12-17T10:15:00.000Z"
+  },
+  {
+    "id": "c56a4180-65aa-42ec-a945-5fd21dec0538",
+    "title": "HIIT Cardio Burn 45",
+    "type": "cardio",
+    "startsAt": "2027-06-04T17:30",
+    "durationMin": 45,
+    "capacity": 25,
+    "level": "intermediate",
+    "createdAt": "2026-12-17T10:20:00.000Z",
+    "updatedAt": "2026-12-17T10:20:00.000Z"
+  },
+  {
+    "id": "3d813cbb-47fb-42ba-91df-831e1593ac29",
+    "title": "Barbell Strength & Hypertrophy",
+    "type": "strength",
+    "startsAt": "2027-06-05T11:00",
+    "durationMin": 90,
+    "capacity": 15,
+    "level": "advanced",
+    "createdAt": "2026-12-17T10:25:00.000Z",
+    "updatedAt": "2026-12-17T10:25:00.000Z"
+  },
+  {
+    "id": "7f9c24e1-8a3b-4d5e-9c1a-4b2e8f6d0a12",
+    "title": "Evening Power Yoga Flow",
+    "type": "yoga",
+    "startsAt": "2027-06-06T19:30",
+    "durationMin": 60,
+    "capacity": 22,
+    "level": "intermediate",
+    "createdAt": "2026-12-17T10:30:00.000Z",
+    "updatedAt": "2026-12-17T10:30:00.000Z"
+  },
+  {
+    "id": "2e4b91a0-5c7d-4e8f-a1b2-3c4d5e6f7a89",
+    "title": "Olympic Lifting CrossFit Clinic",
+    "type": "crossfit",
+    "startsAt": "2027-06-07T16:00",
+    "durationMin": 90,
+    "capacity": 10,
+    "level": "advanced",
+    "createdAt": "2026-12-17T10:35:00.000Z",
+    "updatedAt": "2026-12-17T10:35:00.000Z"
+  },
+  {
+    "id": "8d3a6f12-9b4c-47e1-8f2a-6c5d4e3b2a10",
+    "title": "Heavy Bag Conditioning Boxing",
+    "type": "boxing",
+    "startsAt": "2027-06-08T18:30",
+    "durationMin": 60,
+    "capacity": 18,
+    "level": "intermediate",
+    "createdAt": "2026-12-17T10:40:00.000Z",
+    "updatedAt": "2026-12-17T10:40:00.000Z"
+  },
+  {
+    "id": "4a7c8e90-1d2f-4b3a-9e5c-7d8f9a0b1c23",
+    "title": "Full-Body Mobility & Stretch Pilates",
+    "type": "pilates",
+    "startsAt": "2027-06-09T09:00",
+    "durationMin": 45,
+    "capacity": 20,
+    "level": "beginner",
+    "createdAt": "2026-12-17T10:45:00.000Z",
+    "updatedAt": "2026-12-17T10:45:00.000Z"
+  }
+]
