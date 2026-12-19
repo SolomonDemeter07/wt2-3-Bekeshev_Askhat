@@ -1,0 +1,69 @@
+<%- include('partials/header') %>
+
+<section class="card hero">
+  <h1>Gym and Fitness Class Booking</h1>
+  <p class="subtitle">
+    Browse upcoming studio classes, manage the training schedule with conflict protection, and calculate your personalized Karvonen heart-rate zones before booking.
+  </p>
+  <div class="actions">
+    <a class="btn" href="/classes">Browse Classes (<%= totalClasses %>)</a>
+    <a class="btn btn-secondary" href="/classes/new">Schedule New Class</a>
+    <a class="btn btn-secondary" href="/calculator">Heart-Rate Calculator</a>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Upcoming Fitness Classes</h2>
+  <% if (upcomingClasses.length === 0) { %>
+    <p class="subtitle">No fitness classes scheduled yet. Create the first one to populate the studio calendar.</p>
+  <% } else { %>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Type</th>
+            <th>Starts At</th>
+            <th>Duration</th>
+            <th>Level</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% for (const item of upcomingClasses) { %>
+            <tr>
+              <td><a class="table-link" href="/classes/<%= item.id %>"><%= item.title %></a></td>
+              <td><span class="badge badge-type"><%= item.type %></span></td>
+              <td><%= item.startsAt.replace('T', ' ') %></td>
+              <td><%= item.durationMin %> min</td>
+              <td><span class="badge badge-level-<%= item.level %>"><%= item.level %></span></td>
+            </tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  <% } %>
+  <div class="actions">
+    <a class="btn btn-secondary" href="/classes">View Full Schedule</a>
+    <a class="btn btn-secondary" href="/api/classes">JSON API</a>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Quick Links</h2>
+  <div class="summary-grid">
+    <div class="stat-box">
+      <span class="stat-label">Scheduled Classes</span>
+      <span class="stat-value"><%= totalClasses %></span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-label">Class Types</span>
+      <span class="stat-value"><%= types.length %></span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-label">API Endpoints</span>
+      <span class="stat-value"><a class="table-link" href="/api/classes">/api/classes</a></span>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

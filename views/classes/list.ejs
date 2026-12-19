@@ -1,0 +1,142 @@
+<%- include('../partials/header') %>
+
+<section class="card">
+  <div class="page-head">
+    <div>
+      <h1>Fitness Classes</h1>
+      <p class="subtitle">Showing <%= items.length %> of <%= total %> scheduled classes.</p>
+    </div>
+    <a class="btn" href="/classes/new">+ New Class</a>
+  </div>
+
+  <% if (flashMessage) { %>
+    <div class="success-alert" role="status"><%= flashMessage %></div>
+  <% } %>
+
+  <form class="filter-form" action="/classes" method="GET">
+    <div class="filter-grid">
+      <div class="form-group">
+        <label for="q">Search</label>
+        <input
+          id="q"
+          name="q"
+          type="search"
+          value="<%= filters.q %>"
+          placeholder="Title, type, or level..."
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="type">Class Type</label>
+        <select id="type" name="type">
+          <option value="">All types</option>
+          <% for (const t of types) { %>
+            <option value="<%= t %>" <%= filters.type === t ? 'selected' : '' %>><%= t %></option>
+          <% } %>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="sort">Sort By</label>
+        <select id="sort" name="sort">
+          <% for (const field of sortFields) { %>
+            <option value="<%= field %>" <%= filters.sort === field ? 'selected' : '' %>><%= field %></option>
+          <% } %>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="order">Order</label>
+        <select id="order" name="order">
+          <% for (const ord of sortOrders) { %>
+            <option value="<%= ord %>" <%= filters.order === ord ? 'selected' : '' %>><%= ord %></option>
+          <% } %>
+        </select>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="submit" class="btn">Apply Filters</button>
+      <a class="btn btn-secondary" href="/classes">Reset</a>
+    </div>
+  </form>
+</section>
+
+<section class="card">
+  <% if (items.length === 0) { %>
+    <p class="subtitle">No fitness classes match your current search or filter.</p>
+  <% } else { %>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Type</th>
+            <th>Starts At</th>
+            <th>Duration</th>
+            <th>Capacity</th>
+            <th>Level</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% for (const item of items) { %>
+            <tr>
+              <td><a class="table-link" href="/classes/<%= item.id %>"><%= item.title %></a></td>
+              <td><span class="badge badge-type"><%= item.type %></span></td>
+              <td><%= item.startsAt.replace('T', ' ') %></td>
+              <td><%= item.durationMin %> min</td>
+              <td><%= item.capacity %></td>
+              <td><span class="badge badge-level-<%= item.level %>"><%= item.level %></span></td>
+              <td class="cell-actions">
+                <a class="btn btn-small btn-secondary" href="/classes/<%= item.id %>/edit">Edit</a>
+                <form
+                  class="inline-form"
+                  action="/classes/<%= item.id %>/delete"
+                  method="POST"
+                  onsubmit="return confirm('Delete this fitness class?');"
+                >
+                  <button type="submit" class="btn btn-small btn-danger">Delete</button>
+                </form>
+              </td>
+            </tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  <% } %>
+
+  <% if (pagination && pagination.totalPages > 1) { %>
+    <%
+      function buildPageUrl(targetPage) {
+        const params = new URLSearchParams();
+        if (filters.q) params.set('q', filters.q);
+        if (filters.type) params.set('type', filters.type);
+        if (filters.sort) params.set('sort', filters.sort);
+        if (filters.order) params.set('order', filters.order);
+        params.set('page', String(targetPage));
+        params.set('limit', String(pagination.limit));
+        return `/classes?${params.toString()}`;
+      }
+    %>
+    <nav class="pagination" aria-label="Pagination">
+      <% if (pagination.hasPrev) { %>
+        <a class="btn btn-secondary" href="<%= buildPageUrl(pagination.page - 1) %>">&larr; Previous</a>
+      <% } else { %>
+        <span class="btn btn-disabled">&larr; Previous</span>
+      <% } %>
+
+      <span class="pagination-info">
+        Page <%= pagination.page %> of <%= pagination.totalPages %>
+      </span>
+
+      <% if (pagination.hasNext) { %>
+        <a class="btn btn-secondary" href="<%= buildPageUrl(pagination.page + 1) %>">Next &rarr;</a>
+      <% } else { %>
+        <span class="btn btn-disabled">Next &rarr;</span>
+      <% } %>
+    </nav>
+  <% } %>
+</section>
+
+<%- include('../partials/footer') %>

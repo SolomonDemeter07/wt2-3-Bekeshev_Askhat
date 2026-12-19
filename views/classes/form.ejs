@@ -1,0 +1,144 @@
+<%- include('../partials/header') %>
+
+<section class="card">
+  <h1><%= mode === 'edit' ? 'Edit Fitness Class' : 'Schedule New Fitness Class' %></h1>
+  <p class="subtitle">
+    All classes must start in the future and cannot overlap another class of the same studio type.
+  </p>
+
+  <% const errorList = Object.values(errors || {}); %>
+  <% if (formError || errorList.length > 0) { %>
+    <div class="error-alert" role="alert">
+      <strong><%= formError || 'Please fix the following errors:' %></strong>
+      <% if (errorList.length > 0) { %>
+        <ul>
+          <% for (const msg of errorList) { %>
+            <li><%= msg %></li>
+          <% } %>
+        </ul>
+      <% } %>
+    </div>
+  <% } %>
+
+  <form action="<%= action %>" method="POST">
+    <div class="form-grid">
+      <div class="form-group form-group-full">
+        <label for="title">Title</label>
+        <input
+          id="title"
+          name="title"
+          type="text"
+          required
+          minlength="2"
+          maxlength="120"
+          value="<%= values.title ?? '' %>"
+          class="<%= errors.title ? 'input-invalid' : '' %>"
+          placeholder="e.g. Morning Vinyasa Yoga"
+        >
+        <span class="hint">2 to 120 characters.</span>
+        <% if (errors.title) { %>
+          <span class="field-error"><%= errors.title %></span>
+        <% } %>
+      </div>
+
+      <div class="form-group">
+        <label for="type">Class Type</label>
+        <select
+          id="type"
+          name="type"
+          required
+          class="<%= errors.type ? 'input-invalid' : '' %>"
+        >
+          <option value="">Select type...</option>
+          <% for (const t of types) { %>
+            <option value="<%= t %>" <%= values.type === t ? 'selected' : '' %>><%= t %></option>
+          <% } %>
+        </select>
+        <% if (errors.type) { %>
+          <span class="field-error"><%= errors.type %></span>
+        <% } %>
+      </div>
+
+      <div class="form-group">
+        <label for="level">Difficulty Level</label>
+        <select
+          id="level"
+          name="level"
+          required
+          class="<%= errors.level ? 'input-invalid' : '' %>"
+        >
+          <option value="">Select level...</option>
+          <% for (const lvl of levels) { %>
+            <option value="<%= lvl %>" <%= values.level === lvl ? 'selected' : '' %>><%= lvl %></option>
+          <% } %>
+        </select>
+        <% if (errors.level) { %>
+          <span class="field-error"><%= errors.level %></span>
+        <% } %>
+      </div>
+
+      <div class="form-group">
+        <label for="startsAt">Start Date &amp; Time</label>
+        <input
+          id="startsAt"
+          name="startsAt"
+          type="datetime-local"
+          required
+          value="<%= values.startsAt ?? '' %>"
+          class="<%= errors.startsAt ? 'input-invalid' : '' %>"
+        >
+        <span class="hint">Must be a future date and time without studio overlap.</span>
+        <% if (errors.startsAt) { %>
+          <span class="field-error"><%= errors.startsAt %></span>
+        <% } %>
+      </div>
+
+      <div class="form-group">
+        <label for="durationMin">Duration (minutes)</label>
+        <input
+          id="durationMin"
+          name="durationMin"
+          type="number"
+          required
+          min="15"
+          max="180"
+          step="1"
+          value="<%= values.durationMin ?? '' %>"
+          class="<%= errors.durationMin ? 'input-invalid' : '' %>"
+          placeholder="e.g. 60"
+        >
+        <span class="hint">15 to 180 minutes.</span>
+        <% if (errors.durationMin) { %>
+          <span class="field-error"><%= errors.durationMin %></span>
+        <% } %>
+      </div>
+
+      <div class="form-group">
+        <label for="capacity">Capacity (spots)</label>
+        <input
+          id="capacity"
+          name="capacity"
+          type="number"
+          required
+          min="1"
+          max="100"
+          step="1"
+          value="<%= values.capacity ?? '' %>"
+          class="<%= errors.capacity ? 'input-invalid' : '' %>"
+          placeholder="e.g. 20"
+        >
+        <span class="hint">1 to 100 participants.</span>
+        <% if (errors.capacity) { %>
+          <span class="field-error"><%= errors.capacity %></span>
+        <% } %>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="submit" class="btn"><%= submitLabel %></button>
+      <a class="btn btn-secondary" href="<%= cancelUrl %>">Cancel</a>
+    </div>
+  </form>
+</section>
+
+<%- include('../partials/footer') %>

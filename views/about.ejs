@@ -1,0 +1,46 @@
+<%- include('partials/header') %>
+
+<section class="card">
+  <h1>About This Project</h1>
+  <p class="subtitle">
+    Assignment 2 — Web Application Architecture with Express 5, MVC layers, custom middleware, and EJS server-side rendering.
+  </p>
+
+  <dl class="detail-list">
+    <div>
+      <dt>Student</dt>
+      <dd><%= student.name %></dd>
+    </div>
+    <div>
+      <dt>Student ID</dt>
+      <dd><%= student.id %></dd>
+    </div>
+    <div>
+      <dt>Variant</dt>
+      <dd><%= student.variant %></dd>
+    </div>
+    <div>
+      <dt>Domain</dt>
+      <dd><%= student.domain %></dd>
+    </div>
+    <div>
+      <dt>Main Resource</dt>
+      <dd><%= student.resource %></dd>
+    </div>
+  </dl>
+</section>
+
+<section class="card">
+  <h2>Architecture &amp; Business Rules</h2>
+  <ul class="info-list">
+    <li><strong>MVC + Service + Repository:</strong> Express routers delegate to controllers, controllers delegate domain logic to services, and only the repository accesses <code>data/classes.json</code> via <code>fs/promises</code>.</li>
+    <li><strong>Custom Middleware Chain:</strong> parsers &amp; static &rarr; custom request logger &rarr; mounted routers &rarr; 404 handler &rarr; central 4-parameter error handler (HTML for pages, JSON for <code>/api/*</code>).</li>
+    <li><strong>Domain Rules:</strong> every scheduled class must start in the future (<code>400</code>), and two classes of the same studio type cannot overlap in time (<code>409 Conflict</code>).</li>
+  </ul>
+  <div class="actions">
+    <a class="btn" href="/classes">Open Classes</a>
+    <a class="btn btn-secondary" href="/calculator">Open Calculator</a>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

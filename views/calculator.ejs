@@ -1,0 +1,133 @@
+<%- include('partials/header') %>
+
+<section class="card">
+  <h1>Karvonen Heart-Rate Training Zones</h1>
+  <p class="subtitle">
+    Calculate your five personalized training zones before booking a yoga, crossfit, boxing, or cardio class.
+  </p>
+
+  <% const errorList = Object.values(errors || {}); %>
+  <% if (errorList.length > 0) { %>
+    <div class="error-alert" role="alert">
+      <strong>Please fix the following errors:</strong>
+      <ul>
+        <% for (const msg of errorList) { %>
+          <li><%= msg %></li>
+        <% } %>
+      </ul>
+    </div>
+  <% } %>
+
+  <form action="/calculator" method="GET">
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="age">Age (years)</label>
+        <input
+          id="age"
+          name="age"
+          type="number"
+          min="<%= limits.age.min %>"
+          max="<%= limits.age.max %>"
+          step="1"
+          required
+          value="<%= values.age ?? '' %>"
+          class="<%= errors.age ? 'input-invalid' : '' %>"
+          placeholder="e.g. 20"
+        >
+        <span class="hint">Allowed range: <%= limits.age.min %>–<%= limits.age.max %> years.</span>
+        <% if (errors.age) { %>
+          <span class="field-error"><%= errors.age %></span>
+        <% } %>
+      </div>
+
+      <div class="form-group">
+        <label for="restingHr">Resting Heart Rate (bpm)</label>
+        <input
+          id="restingHr"
+          name="restingHr"
+          type="number"
+          min="<%= limits.restingHr.min %>"
+          max="<%= limits.restingHr.max %>"
+          step="1"
+          required
+          value="<%= values.restingHr ?? '' %>"
+          class="<%= errors.restingHr ? 'input-invalid' : '' %>"
+          placeholder="e.g. 60"
+        >
+        <span class="hint">Allowed range: <%= limits.restingHr.min %>–<%= limits.restingHr.max %> bpm (must be below Max HR).</span>
+        <% if (errors.restingHr) { %>
+          <span class="field-error"><%= errors.restingHr %></span>
+        <% } %>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="submit" class="btn">Calculate Zones</button>
+      <a class="btn btn-secondary" href="/calculator">Reset</a>
+    </div>
+  </form>
+</section>
+
+<% if (result) { %>
+  <section class="card">
+    <h2>Your Training Zones</h2>
+
+    <div class="summary-grid">
+      <div class="stat-box">
+        <span class="stat-label">Age</span>
+        <span class="stat-value"><%= values.age %> yrs</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-label">Resting HR</span>
+        <span class="stat-value"><%= values.restingHr %> bpm</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-label">Max HR (220 - age)</span>
+        <span class="stat-value"><%= result.maxHr %> bpm</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-label">Heart-Rate Reserve</span>
+        <span class="stat-value"><%= result.reserveHr %> bpm</span>
+      </div>
+    </div>
+
+    <p>
+      <strong>Resting HR Category:</strong>
+      <span class="badge badge-<%= result.category %>"><%= result.categoryLabel %></span>
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Zone</th>
+            <th>Training Focus</th>
+            <th>Intensity</th>
+            <th>Target BPM</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% for (const z of result.zones) { %>
+            <tr>
+              <td><span class="zone-pill zone-<%= z.zone %>">Zone <%= z.zone %></span></td>
+              <td><%= z.name %></td>
+              <td><%= z.intensity %></td>
+              <td><strong><%= z.minBpm %> – <%= z.maxBpm %> bpm</strong></td>
+            </tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="actions">
+      <a
+        class="btn btn-secondary"
+        href="/api/calculate?age=<%= encodeURIComponent(values.age) %>&amp;restingHr=<%= encodeURIComponent(values.restingHr) %>"
+      >
+        View JSON Result
+      </a>
+    </div>
+  </section>
+<% } %>
+
+<%- include('partials/footer') %>
