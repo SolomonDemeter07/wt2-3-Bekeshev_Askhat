@@ -1,7 +1,7 @@
 {
   "name": "wt2-3-bekeshev",
   "version": "1.0.0",
-  "description": "Variant 3: Gym and Fitness Class Booking — A1 Karvonen Heart-Rate Training Zones Server",
+  "description": "Variant 3: Gym and Fitness Class Booking — Express 5 MVC Web Application",
   "type": "module",
   "main": "server.js",
   "scripts": {
@@ -11,5 +11,11 @@
   },
   "author": "Askhat Bekeshev (250187)",
   "license": "MIT",
-  "dependencies": {}
+  "dependencies": {
+    "ejs": "^7.0.2",
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "supertest": "^7.3.2"
+  }
 }

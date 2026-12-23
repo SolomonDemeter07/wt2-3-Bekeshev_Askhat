@@ -1,0 +1,68 @@
+<%- include('../partials/header') %>
+
+<section class="card">
+  <% if (flashMessage) { %>
+    <div class="success-alert" role="status"><%= flashMessage %></div>
+  <% } %>
+
+  <div class="page-head">
+    <div>
+      <h1><%= item.title %></h1>
+      <p class="subtitle">
+        <span class="badge badge-type"><%= item.type %></span>
+        <span class="badge badge-level-<%= item.level %>"><%= item.level %></span>
+      </p>
+    </div>
+  </div>
+
+  <dl class="detail-list">
+    <div>
+      <dt>Starts At</dt>
+      <dd><%= item.startsAt.replace('T', ' ') %></dd>
+    </div>
+    <div>
+      <dt>Duration</dt>
+      <dd><%= item.durationMin %> minutes</dd>
+    </div>
+    <div>
+      <dt>Capacity</dt>
+      <dd><%= item.capacity %> participants</dd>
+    </div>
+    <div>
+      <dt>Class Type</dt>
+      <dd><%= item.type %></dd>
+    </div>
+    <div>
+      <dt>Level</dt>
+      <dd><%= item.level %></dd>
+    </div>
+    <div>
+      <dt>ID</dt>
+      <dd><code><%= item.id %></code></dd>
+    </div>
+    <div>
+      <dt>Created At</dt>
+      <dd><%= item.createdAt %></dd>
+    </div>
+    <div>
+      <dt>Updated At</dt>
+      <dd><%= item.updatedAt %></dd>
+    </div>
+  </dl>
+
+  <div class="actions">
+    <a class="btn" href="/classes/<%= item.id %>/edit">Edit Class</a>
+    <form
+      class="inline-form"
+      action="/classes/<%= item.id %>/delete"
+      method="POST"
+      onsubmit="return confirm('Delete this fitness class?');"
+    >
+      <button type="submit" class="btn btn-danger">Delete Class</button>
+    </form>
+    <a class="btn btn-secondary" href="/classes">Back to List</a>
+    <a class="btn btn-secondary" href="/api/classes/<%= item.id %>">View JSON</a>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

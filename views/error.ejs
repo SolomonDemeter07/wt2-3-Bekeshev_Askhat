@@ -1,0 +1,25 @@
+<%- include('partials/header') %>
+
+<section class="card">
+  <h1><%= status %> — <%= errorCode %></h1>
+  <p class="subtitle"><%= message %></p>
+
+  <% const detailList = details && typeof details === 'object' ? Object.values(details) : []; %>
+  <% if (detailList.length > 0) { %>
+    <div class="error-alert" role="alert">
+      <strong>Details:</strong>
+      <ul>
+        <% for (const msg of detailList) { %>
+          <li><%= msg %></li>
+        <% } %>
+      </ul>
+    </div>
+  <% } %>
+
+  <div class="actions">
+    <a class="btn" href="/classes">Back to Classes</a>
+    <a class="btn btn-secondary" href="/">Go Home</a>
+  </div>
+</section>
+
+<%- include('partials/footer') %>
